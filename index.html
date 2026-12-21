@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اسألني / جاوبني</title>
+  <style>
+    :root {
+      --bg1: #1b0729;
+      --bg2: #2d0c43;
+      --panel: rgba(36, 12, 54, 0.9);
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #cbb9dc;
+      --pink: #ff3b8d;
+      --purple: #9b30ff;
+      --grad: linear-gradient(135deg, #ff3b8d 0%, #c837ab 52%, #833ab4 100%);
+      --ok: #38e59b;
+      --danger: #ff5c7c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 59, 141, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(155, 48, 255, 0.34), transparent 45%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      padding: 16px 14px 132px;
+    }
+
+    .app { max-width: 640px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 24px 20px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 59, 141, 0.35), transparent 55%),
+        linear-gradient(145deg, rgba(64, 19, 98, 0.92), rgba(29, 10, 46, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ff7eb6, #d97bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .chips-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .info-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--grad);
+      box-shadow: 0 8px 24px rgba(200, 55, 171, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      box-shadow: none;
+    }
+
+    .btn.small {
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+    }
+
+    .btn.full { width: 100%; }
+
+    .custom-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      border-radius: 15px;
+      border: 1px solid var(--card-border);
+      background: rgba(12, 4, 20, 0.72);
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    select { width: auto; min-width: 130px; }
+
+    select option { background: #1b0729; color: #fff; }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--pink);
+    }
+
+    textarea { min-height: 86px; resize: vertical; }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .cats::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--grad);
+      border-color: transparent;
+    }
+
+    .q-list { display: grid; gap: 10px; }
+
+    .q-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .q-card.selected {
+      background: rgba(255, 59, 141, 0.16);
+      border-color: #ff69ab;
+    }
+
+    .q-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
+    .q-text { font-size: 1rem; font-weight: 700; line-height: 1.45; word-break: break-word; }
+
+    .q-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .q-card.selected .check-circle {
+      background: var(--grad);
+      border-color: transparent;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px 16px;
+      background: rgba(20, 6, 32, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--card-border);
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .count-box .num { font-size: 1.35rem; font-weight: 900; line-height: 1; }
+    .count-box .lbl { font-size: 0.85rem; color: var(--muted); }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .share-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      word-break: break-all;
+      font-size: 0.9rem;
+    }
+
+    .ans-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .ans-q { font-weight: 800; margin-bottom: 8px; line-height: 1.5; }
+    .ans-a { color: #ffd3e8; white-space: pre-wrap; line-height: 1.55; }
+
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress > div {
+      height: 100%;
+      width: 0%;
+      background: var(--grad);
+      transition: width 0.25s ease;
+    }
+
+    .msg { margin-top: 10px; color: var(--ok); font-weight: 700; font-size: 0.92rem; min-height: 1.2em; }
+    .msg.err { color: var(--danger); }
+    .hint { margin-top: 8px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 22px;
+      padding: 12px 8px;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- رأس الصفحة مع الشعار فقط بدون عدّاد المراحل -->
+    <div class="topbar">
+      <div class="brand">💬 اسألني / جاوبني</div>
+    </div>
+
+    <!-- شاشة اختيار الأسئلة -->
+    <section id="viewBuilder">
+      <div class="hero">
+        <h1>اختار أسئلتك<br /><span>وجهّز رابط الإجابة 🔗</span></h1>
+        <p>
+          اختار برشا أسئلة، اضغط «توليد رابط الإجابة» وانسخ الرابط. اللي يفتحو يلقى أسئلتك جاهزة ويجاوب عليها، وبعد يبدّل الدور ويختارلك هو! 🔄
+        </p>
+
+        <div class="chips-info">
+          <div class="info-badge" id="countBadge">💡 66 سؤال جاهز</div>
+          <div class="info-badge">🎨 6 أصناف</div>
+          <div class="info-badge">✍️ زيد سؤالك إنت</div>
+        </div>
+
+        <div id="customBox" class="custom-box">
+          <input id="customInput" type="text" placeholder="اكتب سؤالك هنا..." />
+          <select id="customCat" aria-label="تصنيف السؤال">
+            <option value="مخصص" selected>مخصص</option>
+            <option value="عامة">عامة</option>
+            <option value="صداقة">صداقة</option>
+            <option value="مضحكة">مضحكة</option>
+            <option value="صراحة">صراحة</option>
+            <option value="علاقات">علاقات</option>
+            <option value="مستقبل">مستقبل</option>
+          </select>
+          <button type="button" class="btn" id="addCustomBtn">إضافة</button>
+        </div>
+        <div id="customMsg" class="msg" style="margin:0 0 10px;"></div>
+
+        <button type="button" class="btn full" id="randomFiveBtn">🎲 زيدلي 5 أسئلة عشوائية</button>
+      </div>
+
+      <div id="catBar" class="cats"></div>
+      <div id="qList" class="q-list"></div>
+
+      <div class="panel" style="margin-top:14px;">
+        <div style="font-weight:800;margin-bottom:8px;">كود احتياطي (إذا قصّ إنستغرام الرابط)</div>
+        <div class="custom-box" style="margin-bottom:0;">
+          <input id="fallbackInput" type="text" placeholder="الصق كود الأسئلة هنا..." />
+          <button type="button" class="btn ghost" id="fallbackOpenBtn">فتح</button>
+        </div>
+        <div id="fallbackMsg" class="msg err"></div>
+      </div>
+    </section>
+
+    <!-- شاشة الإجابة -->
+    <section id="viewAnswer" class="hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 6px;">جاوب على الأسئلة</h2>
+        <p style="margin:0 0 12px;color:var(--muted);">كمّل الأجوبة متاعك واضغط «إرسال إلى إنستغرام».</p>
+        <div class="progress"><div id="ansProgress"></div></div>
+        <div id="answerCards"></div>
+        <div style="display:grid;gap:10px;margin-top:12px;">
+          <button type="button" class="btn full" id="submitAnswersBtn">📤 إرسال إلى إنستغرام (عرض الكل)</button>
+          <button type="button" class="btn ghost full" id="answerGoBuilderBtn">🔄 بدّل الدور واختار أسئلة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة النتائج -->
+    <section id="viewResult" class="hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">الأسئلة والأجوبة</h2>
+        <div id="resultCards"></div>
+        <div style="display:grid;gap:10px;margin-top:12px;">
+          <button type="button" class="btn full" id="copyResultsBtn">📋 نسخ الكل لإنستغرام</button>
+          <button type="button" class="btn ghost full" id="resultGoBuilderBtn">🔄 دوري توا: نختار أنا الأسئلة</button>
+        </div>
+        <div id="resultMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <footer class="footer">من Rayen ghdiri</footer>
+  </div>
+
+  <!-- شريط سفلي ثابت -->
+  <div id="stickyBar" class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="count-box">
+        <div id="selectedCount" class="num">0</div>
+        <div class="lbl">سؤال مختار</div>
+      </div>
+      <button type="button" id="genBtn" class="btn" style="flex:1;max-width:340px;" disabled>
+        🔗 توليد رابط الإجابة
+      </button>
+    </div>
+    <div id="stickyHint" class="hint">اختار سؤال واحد على الأقل باش يتفعّل الزر 👆</div>
+  </div>
+
+  <!-- نافذة الرابط المولّد -->
+  <div id="shareModal" class="panel hidden" style="position:fixed;left:14px;right:14px;bottom:86px;max-width:612px;margin:0 auto;z-index:30;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>رابط الإجابة جاهز ✅</strong>
+      <button type="button" class="btn ghost small" id="closeModalBtn">✕</button>
+    </div>
+    <div id="shareUrlBox" class="share-box"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+      <button type="button" class="btn" style="flex:1;" id="copyShareUrlBtn">نسخ الرابط</button>
+      <button type="button" class="btn ghost" style="flex:1;" id="copyShareCodeBtn">نسخ الكود الاحتياطي</button>
+    </div>
+    <div id="shareMsg" class="msg"></div>
+  </div>
+
+  <script>
+    const CATEGORIES = ["الكل", "مخصص", "عامة", "صداقة", "مضحكة", "صراحة", "علاقات", "مستقبل"];
+
+    // 66 سؤال جاهز موزعة على 6 أصناف (11 سؤال لكل صنف)
+    const QUESTIONS = [
+      ["عامة", "شنوّة أحلى حاجة صارتلك الأسبوع هذا؟"],
+      ["عامة", "أكثر أكلة تنجم تاكلها كل يوم وما تملّش؟"],
+      ["عامة", "لو عندك يوم كامل بلا تليفون شنو تعمل؟"],
+      ["عامة", "أكثر أغنية تسمعها توا؟"],
+      ["عامة", "موسمك المفضل: صيف ولا شتاء؟ وعلاش؟"],
+      ["عامة", "أحلى فيلم ولا مسلسل شفتو مؤخراً؟"],
+      ["عامة", "قهوة ولا أتاي ولا عصير؟"],
+      ["عامة", "أكثر بلاصة تحب تقعد فيها وحدك؟"],
+      ["عامة", "عادة صغيرة تحسنلك نهارك؟"],
+      ["عامة", "أول حاجة تعملها كي تفيق الصباح؟"],
+      ["عامة", "لو تنجم تسافر توا لأي بلاد تمشي؟"],
+
+      ["صداقة", "شنوّة أول انطباع خذيتو عليا؟"],
+      ["صداقة", "أكثر موقف ضحكنا فيه مع بعض؟"],
+      ["صداقة", "شنوّة الحاجة اللي تميّز علاقتنا؟"],
+      ["صداقة", "لو نعملو روتريب غدوة شكون تجيب معانا؟"],
+      ["صداقة", "أكثر حاجة تتكّل عليا فيها؟"],
+      ["صداقة", "شنوّة الهدية اللي تفرحك من صاحبك؟"],
+      ["صداقة", "أكثر كلمة نقولها أنا ديما؟"],
+      ["صداقة", "شنوّة النصيحة اللي عطيتها لصاحبك وبدّلتلو حياتو؟"],
+      ["صداقة", "أقرب ذكرى قديمة مازالت في بالك؟"],
+      ["صداقة", "شنوّة الحاجة اللي تحب نعملوها مع بعض قريب؟"],
+      ["صداقة", "أكثر حاجة تخليني نتحمّس؟"],
+
+      ["مضحكة", "أكبر طيحة ولا موقف محرج صارلك في الشارع؟"],
+      ["مضحكة", "لو كنت حيوان شنو تكون وليش؟"],
+      ["مضحكة", "أغرب كذبة صدّقتها وأنت صغير؟"],
+      ["مضحكة", "شنوّة أغرب حاجة شريتها وما استعملتهاش؟"],
+      ["مضحكة", "لو تحكي قصتك في فيلم شنو يكون عنوانو؟"],
+      ["مضحكة", "أكثر حاجة تخاف منها وما فيهاش سبب؟"],
+      ["مضحكة", "شنوّة أسوأ تسريحة ولا لبسة عملتها في حياتك؟"],
+      ["مضحكة", "لو تتبدّل حياتك مع شخصية كرتونية شكون تختار؟"],
+      ["مضحكة", "أطول وقت قعدت فيه ساهر بلا رقاد؟"],
+      ["مضحكة", "شنوّة أكثر حاجة تنرفزك في الأفلام؟"],
+      ["مضحكة", "لو عندك قوة خارقة تافهة شنو تكون؟"],
+
+      ["صراحة", "أكثر حاجة تخبّيها على أغلب الناس؟"],
+      ["صراحة", "شنوّة أكثر قرار ندمت عليه؟"],
+      ["صراحة", "أكثر صفة خايبة فيك حسب رأيك؟"],
+      ["صراحة", "شكون آخر شخص بعثتلو ميساج ومسحتو؟"],
+      ["صراحة", "شنوّة الحاجة اللي تخاف الناس تعرفها عليك؟"],
+      ["صراحة", "هل تحكم على الناس من أول نظرة؟"],
+      ["صراحة", "أكثر مرة كذبت فيها لمصلحتك؟"],
+      ["صراحة", "شنوّة الحاجة اللي تسامح فيها صعيب؟"],
+      ["صراحة", "أكثر حاجة تغيّر مزاجك في ثانية؟"],
+      ["صراحة", "هل أنت صريح مع روحك ديما؟"],
+      ["صراحة", "شنوّة الحاجة اللي تمنّيت تقولها وما قلتهاش؟"],
+
+      ["علاقات", "شنوّة أكثر حاجة تشدّك في أي علاقة؟"],
+      ["علاقات", "الاهتمام ولا الكلام الحلو؟"],
+      ["علاقات", "أكثر حاجة تكرهها في النقاشات؟"],
+      ["علاقات", "كيفاش تعبّر على حبك ولا تقديرك؟"],
+      ["علاقات", "هل تنسى بسرعة ولا تشد في قلبك؟"],
+      ["علاقات", "أحلى مفاجأة تنجم تصيرلك؟"],
+      ["علاقات", "شنوّة الحاجة اللي تخليك تبعد على إنسان؟"],
+      ["علاقات", "هل تحب العتاب المباشر ولا السكوت؟"],
+      ["علاقات", "أكثر حاجة تخلّي الثقة تكبر؟"],
+      ["علاقات", "شنوّة لغة الحب الأقرب ليك؟"],
+      ["علاقات", "أكثر لحظة تحس فيها بالأمان؟"],
+
+      ["مستقبل", "وين تشوف روحك بعد 5 سنين؟"],
+      ["مستقبل", "شنوّة الحلم اللي مازلت ما بديتش فيه؟"],
+      ["مستقبل", "مشروع تحب تطلقو وحدك؟"],
+      ["مستقبل", "مهارة تحب تتعلمها السنة هاذي؟"],
+      ["مستقبل", "أول حاجة تعملها كي تنجح في هدف كبير؟"],
+      ["مستقبل", "شنوّة الحياة المثالية بالنسبة ليك؟"],
+      ["مستقبل", "بلاد تحب تعيش فيها فترة؟"],
+      ["مستقبل", "شنوّة الحاجة اللي تحب تخلّي أثرك بيها؟"],
+      ["مستقبل", "أكثر عادة تحب تبطّلها قبل العام الجاي؟"],
+      ["مستقبل", "لو يكتبولك كتاب شنو يكون موضوعو؟"],
+      ["مستقبل", "أكبر هدف حاطو قدام عينيك توا؟"]
+    ];
+
+    let activeCat = "الكل";
+    let selected = new Set();
+    let customTexts = new Set();
+    let editingIndex = null;
+    let lastUrl = "";
+    let lastCode = "";
+    let lastSummary = "";
+
+    // تشفير كائن JSON إلى base64url آمن للنصوص العربية (UTF-8)
+    function encodePayload(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    // فك تشفير base64url إلى كائن JSON
+    function decodePayload(token) {
+      if (!token) return null;
+      let b64 = token.trim().replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function setView(name) {
+      document.getElementById("viewBuilder").classList.toggle("hidden", name !== "builder");
+      document.getElementById("viewAnswer").classList.toggle("hidden", name !== "answer");
+      document.getElementById("viewResult").classList.toggle("hidden", name !== "result");
+      document.getElementById("stickyBar").classList.toggle("hidden", name !== "builder");
+      if (name !== "builder") closeModal();
+    }
+
+    function renderCats() {
+      const bar = document.getElementById("catBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (activeCat === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderCats();
+          renderQuestions();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      document.getElementById("countBadge").textContent = `💡 ${QUESTIONS.length} سؤال جاهز`;
+      const list = document.getElementById("qList");
+      list.innerHTML = "";
+
+      QUESTIONS.forEach(([cat, text], idx) => {
+        if (activeCat !== "الكل" && cat !== activeCat) return;
+        const isSel = selected.has(text);
+        const isCustom = customTexts.has(text);
+
+        const card = document.createElement("div");
+        card.className = "q-card" + (isSel ? " selected" : "");
+        card.addEventListener("click", () => {
+          if (selected.has(text)) selected.delete(text);
+          else selected.add(text);
+          updateSticky();
+          renderQuestions();
+        });
+
+        const textWrap = document.createElement("div");
+        const metaEl = document.createElement("div");
+        metaEl.className = "q-meta";
+        metaEl.textContent = cat;
+        const textEl = document.createElement("div");
+        textEl.className = "q-text";
+        textEl.textContent = text;
+        textWrap.append(metaEl, textEl);
+
+        const actions = document.createElement("div");
+        actions.className = "q-actions";
+
+        if (isCustom) {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn ghost small";
+          editBtn.textContent = "✏️";
+          editBtn.title = "تعديل السؤال";
+          editBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            startEditCustomQuestion(idx);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn ghost small";
+          delBtn.textContent = "🗑️";
+          delBtn.title = "حذف السؤال";
+          delBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            deleteCustomQuestion(idx);
+          });
+
+          actions.append(editBtn, delBtn);
+        }
+
+        const chk = document.createElement("div");
+        chk.className = "check-circle";
+        chk.textContent = isSel ? "✓" : "";
+        actions.appendChild(chk);
+
+        card.append(textWrap, actions);
+        list.appendChild(card);
+      });
+
+      updateSticky();
+    }
+
+    function updateSticky() {
+      const count = selected.size;
+      document.getElementById("selectedCount").textContent = String(count);
+      const btn = document.getElementById("genBtn");
+      const hint = document.getElementById("stickyHint");
+      btn.disabled = count === 0;
+      hint.textContent = count === 0
+        ? "اختار سؤال واحد على الأقل باش يتفعّل الزر 👆"
+        : `جاهز لتوليد رابط فيه ${count} سؤال ✅`;
+    }
+
+    function setCustomMsg(text, isErr = false) {
+      const el = document.getElementById("customMsg");
+      el.textContent = text;
+      el.classList.toggle("err", isErr);
+    }
+
+    function addOrSaveCustomQuestion() {
+      const inp = document.getElementById("customInput");
+      const catSel = document.getElementById("customCat");
+      const btn = document.getElementById("addCustomBtn");
+      const text = inp.value.trim();
+      const cat = catSel.value || "مخصص";
+
+      if (!text) {
+        setCustomMsg("اكتب نص السؤال أولاً ✍️", true);
+        inp.focus();
+        return;
+      }
+
+      if (editingIndex !== null && QUESTIONS[editingIndex]) {
+        const [oldCat, oldText] = QUESTIONS[editingIndex];
+        QUESTIONS[editingIndex] = [cat || oldCat, text];
+        customTexts.delete(oldText);
+        customTexts.add(text);
+        if (selected.has(oldText)) {
+          selected.delete(oldText);
+          selected.add(text);
+        }
+        editingIndex = null;
+        btn.textContent = "إضافة";
+        setCustomMsg("تم تعديل سؤالك بنجاح! ✨");
+      } else {
+        if (!QUESTIONS.some(([, q]) => q === text)) {
+          QUESTIONS.unshift([cat, text]);
+        }
+        customTexts.add(text);
+        selected.add(text);
+        setCustomMsg("تمت إضافة سؤالك واختياره تلقائياً! 🎉");
+      }
+
+      inp.value = "";
+      catSel.value = "مخصص";
+      if (activeCat !== "الكل" && activeCat !== cat) {
+        activeCat = "الكل";
+        renderCats();
+      }
+      renderQuestions();
+    }
+
+    function startEditCustomQuestion(idx) {
+      const entry = QUESTIONS[idx];
+      if (!entry) return;
+      const [cat, oldText] = entry;
+      editingIndex = idx;
+      document.getElementById("customInput").value = oldText;
+      document.getElementById("customCat").value = CATEGORIES.includes(cat) && cat !== "الكل" ? cat : "مخصص";
+      document.getElementById("addCustomBtn").textContent = "حفظ";
+      setCustomMsg("عدّل السؤال ثم اضغط «حفظ».");
+      document.getElementById("customInput").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteCustomQuestion(idx) {
+      const entry = QUESTIONS[idx];
+      if (!entry) return;
+      const [, text] = entry;
+      QUESTIONS.splice(idx, 1);
+      customTexts.delete(text);
+      selected.delete(text);
+      if (editingIndex === idx) {
+        editingIndex = null;
+        document.getElementById("customInput").value = "";
+        document.getElementById("addCustomBtn").textContent = "إضافة";
+      }
+      setCustomMsg("تم حذف السؤال المخصص.");
+      renderQuestions();
+    }
+
+    function addRandomFive() {
+      const pool = QUESTIONS.map(([, q]) => q).filter(q => !selected.has(q));
+      pool.sort(() => Math.random() - 0.5);
+      pool.slice(0, 5).forEach(q => selected.add(q));
+      renderQuestions();
+    }
+
+    function generateLink() {
+      const qs = Array.from(selected);
+      if (!qs.length) return;
+      const code = encodePayload({ type: "q", qs });
+      const base = location.origin + location.pathname;
+      const url = `${base}?d=${code}`;
+      lastUrl = url;
+      lastCode = code;
+      document.getElementById("shareUrlBox").textContent = url;
+      document.getElementById("shareMsg").textContent = "";
+      document.getElementById("shareModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("shareModal").classList.add("hidden");
+    }
+
+    function copyShareUrl() {
+      copyText(lastUrl, () => {
+        document.getElementById("shareMsg").textContent = "تم نسخ الرابط! ابعثو على إنستغرام.";
+      });
+    }
+
+    function copyShareCode() {
+      copyText(lastCode, () => {
+        document.getElementById("shareMsg").textContent = "تم نسخ الكود الاحتياطي!";
+      });
+    }
+
+    function startAnswerView(qs) {
+      const wrap = document.getElementById("answerCards");
+      wrap.innerHTML = "";
+      qs.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "ans-item";
+        const qEl = document.createElement("div");
+        qEl.className = "ans-q";
+        qEl.textContent = `${i + 1}. ${q}`;
+        const ta = document.createElement("textarea");
+        ta.dataset.q = q;
+        ta.placeholder = "اكتب إجابتك هنا...";
+        ta.addEventListener("input", updateProgress);
+        div.append(qEl, ta);
+        wrap.appendChild(div);
+      });
+      updateProgress();
+      setView("answer");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const areas = [...document.querySelectorAll("#answerCards textarea")];
+      if (!areas.length) return;
+      const done = areas.filter(a => a.value.trim().length > 0).length;
+      document.getElementById("ansProgress").style.width = `${Math.round((done / areas.length) * 100)}%`;
+    }
+
+    function submitAnswers() {
+      const areas = [...document.querySelectorAll("#answerCards textarea")];
+      const pairs = areas.map(ta => ({
+        q: ta.dataset.q,
+        a: ta.value.trim() || "بدون إجابة"
+      }));
+      const wrap = document.getElementById("resultCards");
+      wrap.innerHTML = "";
+      const lines = ["💬 أسألني / جاوبني — النتائج:"];
+      pairs.forEach((p, i) => {
+        const div = document.createElement("div");
+        div.className = "ans-item";
+        const qEl = document.createElement("div");
+        qEl.className = "ans-q";
+        qEl.textContent = `${i + 1}. ${p.q}`;
+        const aEl = document.createElement("div");
+        aEl.className = "ans-a";
+        aEl.textContent = p.a;
+        div.append(qEl, aEl);
+        wrap.appendChild(div);
+        lines.push(`${i + 1}) ${p.q}\n← ${p.a}`);
+      });
+      lastSummary = lines.join("\n\n");
+      document.getElementById("resultMsg").textContent = "";
+      setView("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyResults() {
+      copyText(lastSummary, () => {
+        document.getElementById("resultMsg").textContent = "تم نسخ الكل! الصقو في DM إنستغرام.";
+      });
+    }
+
+    function openFromFallback() {
+      const code = document.getElementById("fallbackInput").value.trim();
+      const msg = document.getElementById("fallbackMsg");
+      msg.textContent = "";
+      try {
+        const data = decodePayload(code);
+        if (data && Array.isArray(data.qs) && data.qs.length) {
+          startAnswerView(data.qs);
+        } else {
+          msg.textContent = "الكود غير صالح.";
+        }
+      } catch {
+        msg.textContent = "تعذر قراءة الكود، تأكد من نسخه كاملاً.";
+      }
+    }
+
+    function goBuilder() {
+      try { history.replaceState(null, "", location.pathname); } catch {}
+      setView("builder");
+    }
+
+    function copyText(text, cb) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(cb).catch(() => fallbackCopy(text, cb));
+      } else {
+        fallbackCopy(text, cb);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function bindEvents() {
+      document.getElementById("addCustomBtn").addEventListener("click", addOrSaveCustomQuestion);
+      document.getElementById("customInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addOrSaveCustomQuestion();
+        }
+      });
+      document.getElementById("randomFiveBtn").addEventListener("click", addRandomFive);
+      document.getElementById("fallbackOpenBtn").addEventListener("click", openFromFallback);
+      document.getElementById("genBtn").addEventListener("click", generateLink);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("copyShareUrlBtn").addEventListener("click", copyShareUrl);
+      document.getElementById("copyShareCodeBtn").addEventListener("click", copyShareCode);
+      document.getElementById("submitAnswersBtn").addEventListener("click", submitAnswers);
+      document.getElementById("answerGoBuilderBtn").addEventListener("click", goBuilder);
+      document.getElementById("resultGoBuilderBtn").addEventListener("click", goBuilder);
+      document.getElementById("copyResultsBtn").addEventListener("click", copyResults);
+    }
+
+    function init() {
+      bindEvents();
+      renderCats();
+      renderQuestions();
+      const params = new URLSearchParams(location.search);
+      const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+      const token = params.get("d") || params.get("q") || hashParams.get("q") || hashParams.get("d");
+      if (token) {
+        try {
+          const data = decodePayload(token);
+          if (data && Array.isArray(data.qs) && data.qs.length) {
+            startAnswerView(data.qs);
+            return;
+          }
+        } catch {}
+      }
+      setView("builder");
+    }
+
+    init();
+  </script>
+</body>
+</html>
